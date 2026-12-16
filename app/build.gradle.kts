@@ -23,11 +23,11 @@ android {
         // Changing this makes the module a different app to Android: an existing
         // com.hyperduo.trio install cannot be updated in place, and its settings
         // and LSPosed scope entry do not carry over. Uninstall the old one first.
-        applicationId = "io.github.yixing233.hyperduo"
+        applicationId = "local.trio.statusbar"
         minSdk = 29
         targetSdk = 36
-        versionCode = tagVersionCode ?: 2
-        versionName = tagVersionName ?: "1.1"
+        versionCode = tagVersionCode ?: 10704
+        versionName = tagVersionName ?: "1.7.4"
     }
 
     signingConfigs {
