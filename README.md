@@ -19,7 +19,7 @@ AOSPDuo 是一个 LSPosed 模块，只作用于系统界面（`com.android.syste
 | 系统 | LineageOS 21（Android 14） |
 | 框架 | 支持 libxposed API 102 的 LSPosed |
 
-其他 AOSP / LineageOS 机型理论上可用，但没有测试过。某个功能找不到对应的系统方法时会自动跳过，不会崩溃。
+只在上表的环境测试过。理论上，其他没有大改系统界面、且用同样方式显示状态栏的 AOSP / 类原生系统也可以用；国内厂商深度定制的系统（MIUI、HyperOS、ColorOS 等）不在适配范围内。某个功能找不到对应的系统方法时会自动跳过，不会崩溃。
 
 ## 与上游相比的改动
 
@@ -27,6 +27,7 @@ AOSPDuo 是一个 LSPosed 模块，只作用于系统界面（`com.android.syste
 - 修复胶囊样式的时间不显示。
 - 修复电池回调在后台线程触发时图标尺寸设置失败。
 - 修复充电、拔掉充电器后胶囊被系统重置为很小的尺寸。
+- 去掉设置页里的「Root 授权」卡片（右上角已有重启系统界面的按钮）。
 - 更新检查指向本仓库的 Releases。
 
 ## 安装
@@ -36,6 +37,10 @@ AOSPDuo 是一个 LSPosed 模块，只作用于系统界面（`com.android.syste
 3. 在作用域里勾选「系统界面」（`com.android.systemui`）。
 4. 在 LSPosed 里点「重启作用域」，或重启手机。
 
+## 版本
+
+当前版本 1.7.4，版本号与上游 HyperDuo 的 1.7.4 对应。
+
 ## 开发
 
 构建方式、模块结构和 Hook 清单见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
@@ -44,6 +49,13 @@ AOSPDuo 是一个 LSPosed 模块，只作用于系统界面（`com.android.syste
 
 - [yixing233/HyperDuo](https://github.com/yixing233/HyperDuo)：原项目与全部三合一图标的绘制、设置界面。
 - [Miuix](https://github.com/miuix-kotlin-multiplatform/miuix)：设置界面的 MIUI 风格组件。
+
+## 免责声明
+
+- 本项目的部分代码由 AI 辅助生成或直接编写，作者只在上表的设备上做过测试，不保证在其他设备或系统上能正常工作。
+- 模块修改的是系统界面，使用不当可能导致状态栏显示异常、系统界面反复重启等问题。安装前请做好备份，并确认自己知道如何在 LSPosed 中禁用模块。
+- 本项目是第三方修改版，与原项目作者无关，问题请到本仓库反馈，不要打扰上游。
+- 使用本软件造成的任何后果由使用者自行承担。
 
 ## 许可证
 
